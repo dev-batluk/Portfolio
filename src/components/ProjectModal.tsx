@@ -1,6 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ProjectItem } from '../config/site';
-import { ArrowUpRightIcon, CloseIcon, KeyIcon, TelegramIcon } from './Icons';
+import {
+  CheckIcon,
+  CloseIcon,
+  CopyIcon,
+  DoubleArrowUpRight,
+  KeyIcon,
+  TelegramIcon,
+} from './Icons';
 import { Magnetic } from './Magnetic';
 
 interface ProjectModalProps {
@@ -8,10 +15,15 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
+type CopiedField = 'login' | 'password' | null;
+
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const copyTimerRef = useRef<number>(0);
+  const [copiedField, setCopiedField] = useState<CopiedField>(null);
 
   useEffect(() => {
+    setCopiedField(null);
     if (!project) return;
 
     const prevOverflow = document.body.style.overflow;
@@ -30,16 +42,52 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.clearTimeout(focusTimer);
+      window.clearTimeout(copyTimerRef.current);
       window.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = prevOverflow;
     };
   }, [project, onClose]);
 
+  const handleCopy = async (field: 'login' | 'password', value: string) => {
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied) {
+      const textarea = document.createElement('textarea');
+      textarea.value = value;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        copied = document.execCommand('copy');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    if (copied) {
+      setCopiedField(field);
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedField(null);
+      }, 1800);
+    }
+  };
+
   if (!project) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#030408]/78 p-0 backdrop-blur-md sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#030408]/82 p-0 backdrop-blur-lg sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
@@ -49,11 +97,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         }
       }}
     >
-      <div className="relative flex max-h-[92svh] w-full max-w-2xl animate-[modal-in_0.28s_cubic-bezier(0.16,1,0.3,1)_both] flex-col overflow-hidden rounded-t-2xl border border-[var(--line-strong)] bg-[#0b0c12]/90 text-[var(--cream)] shadow-2xl backdrop-blur-xl sm:rounded-2xl">
+      <div className="glass-panel relative flex max-h-[92svh] w-full max-w-2xl animate-[modal-in_0.28s_cubic-bezier(0.16,1,0.3,1)_both] flex-col overflow-hidden rounded-t-2xl !border-[var(--line-strong)] !bg-[#0a0b11]/94 text-[var(--cream)] shadow-2xl sm:rounded-2xl">
         {/* Sticky modal header */}
         <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] px-5 py-4 sm:px-7 sm:py-5">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+            <p className="tnum text-xs font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
               {project.index} · {project.category}
             </p>
             <h3
@@ -127,25 +175,86 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </ul>
           </div>
 
-          {project.demoNote && (
-            <div className="flex items-start gap-2.5 border-t border-[var(--line)] pt-4 text-xs leading-relaxed text-[var(--cream)]/85 sm:text-sm">
-              <KeyIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--cream)]/80" />
-              <span>{project.demoNote}</span>
+          {(project.demoCredentials || project.demoNote) && (
+            <div className="space-y-3 border-t border-[var(--line)] pt-4">
+              {project.demoCredentials && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)]">
+                    <KeyIcon className="h-3.5 w-3.5 text-[var(--cream)]/80" />
+                    Доступ в /admin:
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void handleCopy('login', project.demoCredentials!.login)
+                    }
+                    aria-label={`Скопировать логин ${project.demoCredentials.login}`}
+                    className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--line-strong)] bg-white/[0.04] px-3 py-1 text-xs font-medium text-[var(--cream)] transition-colors hover:border-[#c9bcff]/70 hover:bg-white/[0.09] active:scale-[0.98]"
+                  >
+                    <span className="text-[var(--muted)]">Логин:</span>
+                    <span className="font-semibold text-[#ffffff]">
+                      {project.demoCredentials.login}
+                    </span>
+                    {copiedField === 'login' ? (
+                      <span className="inline-flex items-center gap-1 text-[#4ade80]">
+                        <CheckIcon className="h-3.5 w-3.5" />
+                        <span>Скопировано</span>
+                      </span>
+                    ) : (
+                      <CopyIcon className="h-3.5 w-3.5 text-[var(--muted)]" />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void handleCopy(
+                        'password',
+                        project.demoCredentials!.password,
+                      )
+                    }
+                    aria-label={`Скопировать пароль ${project.demoCredentials.password}`}
+                    className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--line-strong)] bg-white/[0.04] px-3 py-1 text-xs font-medium text-[var(--cream)] transition-colors hover:border-[#c9bcff]/70 hover:bg-white/[0.09] active:scale-[0.98]"
+                  >
+                    <span className="text-[var(--muted)]">Пароль:</span>
+                    <span className="font-semibold text-[#ffffff]">
+                      {project.demoCredentials.password}
+                    </span>
+                    {copiedField === 'password' ? (
+                      <span className="inline-flex items-center gap-1 text-[#4ade80]">
+                        <CheckIcon className="h-3.5 w-3.5" />
+                        <span>Скопировано</span>
+                      </span>
+                    ) : (
+                      <CopyIcon className="h-3.5 w-3.5 text-[var(--muted)]" />
+                    )}
+                  </button>
+                </div>
+              )}
+
+              {project.demoNote && (
+                <p className="text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
+                  {project.demoNote}
+                </p>
+              )}
             </div>
           )}
         </div>
 
         {/* Sticky modal footer with action buttons */}
-        <div className="flex flex-col gap-2.5 border-t border-[var(--line)] bg-[#0b0c12]/95 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+        <div className="flex flex-col gap-2.5 border-t border-[var(--line)] bg-[#090a10]/95 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
           <Magnetic strength={0.18} maxShift={6} className="flex-1">
             <a
               href={project.siteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-floral-primary inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-medium active:scale-[0.98]"
+              className="btn-floral-primary inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 text-sm font-medium active:scale-[0.98]"
             >
-              <span>Открыть сайт</span>
-              <ArrowUpRightIcon className="h-4 w-4" />
+              <span className="magnetic-inner gap-2">
+                <span>Открыть сайт</span>
+                <DoubleArrowUpRight className="h-4 w-4" />
+              </span>
             </a>
           </Magnetic>
 
@@ -154,13 +263,15 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               href={project.secondaryLink.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-floral-ghost inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-medium active:scale-[0.98]"
+              className="btn-floral-ghost inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 text-sm font-medium active:scale-[0.98]"
             >
-              {project.secondaryLink.kind === 'bot' && (
-                <TelegramIcon className="h-4 w-4" />
-              )}
-              <span>{project.secondaryLink.label}</span>
-              <ArrowUpRightIcon className="h-4 w-4" />
+              <span className="magnetic-inner gap-2">
+                {project.secondaryLink.kind === 'bot' && (
+                  <TelegramIcon className="h-4 w-4" />
+                )}
+                <span>{project.secondaryLink.label}</span>
+                <DoubleArrowUpRight className="h-4 w-4" />
+              </span>
             </a>
           </Magnetic>
         </div>

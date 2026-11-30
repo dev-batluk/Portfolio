@@ -30,6 +30,10 @@ export const BRAND = {
   year: 2026,
 } as const;
 
+export const STATUS_BADGE = {
+  label: 'открыт к проектам',
+} as const;
+
 export const HERO_COPY = {
   headline: '/dev/batluk',
   subtitle:
@@ -97,6 +101,19 @@ export interface ProjectItem {
   siteUrl: string;
   secondaryLink: ProjectSecondaryLink;
   demoNote?: string;
+  demoCredentials?: {
+    login: string;
+    password: string;
+  };
+  accentGlow: {
+    primary: string;
+    secondary: string;
+  };
+  floatingBadge: {
+    eyebrow: string;
+    title: string;
+    kind: 'admin' | 'bot';
+  };
   tzGoal: string;
   tzBullets: readonly string[];
   stack: readonly string[];
@@ -104,40 +121,8 @@ export interface ProjectItem {
 
 export const PROJECTS: readonly ProjectItem[] = [
   {
-    id: 'maison-eclat',
-    index: '01',
-    category: 'Лендинг + Telegram-бот',
-    title: 'Maison Éclat',
-    shortDesc:
-      'Адаптивный лендинг студии эстетики лица и SPA в Новосибирске с онлайн-записью и мгновенной рассылкой заявок в Telegram-бота.',
-    previewImage: '/projects/maison-eclat.webp',
-    siteUrl: 'https://maison-elcat-portfolio-bhz42lm02-dev-batluk.vercel.app/',
-    secondaryLink: {
-      label: 'Открыть Telegram-бота',
-      url: 'https://t.me/maison_eclat_lead_bot',
-      kind: 'bot',
-    },
-    tzGoal:
-      'Создать лёгкий и быстрый сайт для студии эстетики лица с каталогом процедур, онлайн-записью и мгновенной доставкой заявок команде в Telegram.',
-    tzBullets: [
-      'Интерактивный каталог процедур с табами, живым поиском и автоподстановкой выбранной услуги в форму записи.',
-      'Онлайн-форма записи с валидацией контактов, антиспам-защитой и генерацией номера заявки (ME-XXXX).',
-      'Telegram-бот (@maison_eclat_lead_bot) с вебхуком и батчевой рассылкой каждой заявки всем подписанным администраторам и группам (/start, /stop, /status).',
-      'Галерея работ с просмотром фото, карусель отзывов, юридические документы (152-ФЗ) и SEO-разметка BeautySalon.',
-      'Zero-build фронтенд без тяжёлых фреймворков + серверные функции Vercel для мгновенной загрузки со смартфонов.',
-    ],
-    stack: [
-      'HTML5',
-      'CSS3',
-      'Vanilla JS',
-      'Vercel Functions',
-      'Telegram Bot API',
-      'Upstash Redis',
-    ],
-  },
-  {
     id: 'nevermind',
-    index: '02',
+    index: '01',
     category: 'Fullstack E-commerce',
     title: 'NEVERMIND',
     shortDesc:
@@ -150,6 +135,19 @@ export const PROJECTS: readonly ProjectItem[] = [
       kind: 'admin',
     },
     demoNote: 'Демо-вход в /admin: логин admin, пароль admin',
+    demoCredentials: {
+      login: 'admin',
+      password: 'admin',
+    },
+    accentGlow: {
+      primary: 'rgba(220, 226, 240, 0.42)',
+      secondary: 'rgba(169, 212, 255, 0.26)',
+    },
+    floatingBadge: {
+      eyebrow: '/admin · SQL',
+      title: 'Остатки, KPI и заказы',
+      kind: 'admin',
+    },
     tzGoal:
       'Разработать коммерческий интернет-магазин с серверным расчётом заказов, контролем остатков и защищённой админ-панелью.',
     tzBullets: [
@@ -171,6 +169,47 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
   },
   {
+    id: 'maison-eclat',
+    index: '02',
+    category: 'Лендинг + Telegram-бот',
+    title: 'Maison Éclat',
+    shortDesc:
+      'Адаптивный лендинг студии эстетики лица и SPA в Новосибирске с онлайн-записью и мгновенной рассылкой заявок в Telegram-бота.',
+    previewImage: '/projects/maison-eclat.webp',
+    siteUrl: 'https://maison-elcat-portfolio-bhz42lm02-dev-batluk.vercel.app/',
+    secondaryLink: {
+      label: 'Открыть Telegram-бота',
+      url: 'https://t.me/maison_eclat_lead_bot',
+      kind: 'bot',
+    },
+    accentGlow: {
+      primary: 'rgba(245, 224, 188, 0.40)',
+      secondary: 'rgba(255, 194, 212, 0.26)',
+    },
+    floatingBadge: {
+      eyebrow: '@maison_eclat_lead_bot',
+      title: 'Заявка #ME-1042 в Telegram',
+      kind: 'bot',
+    },
+    tzGoal:
+      'Создать лёгкий и быстрый сайт для студии эстетики лица с каталогом процедур, онлайн-записью и мгновенной доставкой заявок команде в Telegram.',
+    tzBullets: [
+      'Интерактивный каталог процедур с табами, живым поиском и автоподстановкой выбранной услуги в форму записи.',
+      'Онлайн-форма записи с валидацией контактов, антиспам-защитой и генерацией номера заявки (ME-XXXX).',
+      'Telegram-бот (@maison_eclat_lead_bot) с вебхуком и батчевой рассылкой каждой заявки всем подписанным администраторам и группам (/start, /stop, /status).',
+      'Галерея работ с просмотром фото, карусель отзывов, юридические документы (152-ФЗ) и SEO-разметка BeautySalon.',
+      'Zero-build фронтенд без тяжёлых фреймворков + серверные функции Vercel для мгновенной загрузки со смартфонов.',
+    ],
+    stack: [
+      'HTML5',
+      'CSS3',
+      'Vanilla JS',
+      'Vercel Functions',
+      'Telegram Bot API',
+      'Upstash Redis',
+    ],
+  },
+  {
     id: 'afina',
     index: '03',
     category: 'Веб-приложение + CRM',
@@ -186,6 +225,19 @@ export const PROJECTS: readonly ProjectItem[] = [
     },
     demoNote:
       'Демо-вход в /admin: логин admin, пароль admin · демо работает на встроенном хранилище (готово к подключению PostgreSQL)',
+    demoCredentials: {
+      login: 'admin',
+      password: 'admin',
+    },
+    accentGlow: {
+      primary: 'rgba(232, 196, 228, 0.40)',
+      secondary: 'rgba(201, 188, 255, 0.28)',
+    },
+    floatingBadge: {
+      eyebrow: '/admin · CRM',
+      title: '4-шаговая запись и графики',
+      kind: 'admin',
+    },
     tzGoal:
       'Создать платформу онлайн-записи без регистрации для гостей студии и удобную CRM-панель для управления расписанием и выручкой.',
     tzBullets: [

@@ -46,13 +46,27 @@ body {
   color: var(--ink);
 }
 
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Accessible focus ring across all interactive elements */
 :where(a, button, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--cream);
   outline-offset: 3px;
 }
 
-/* Night sky horizon gradient matching reference */
+/* Subtle film grain layer uniting 3D WebGL canvas and UI typography */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Night sky horizon gradient */
 .sky-layer {
   background:
     radial-gradient(120% 60% at 50% 62%, #241a36 0%, #120f1f 38%, transparent 70%),
@@ -69,14 +83,77 @@ body {
   );
 }
 
-/* Calibrated dark scrim for open editorial typography over the 3D night valley */
+/* Scrim for middle editorial sections that opens back up for Contacts finale */
 .sections-scrim {
   background: linear-gradient(
     to bottom,
     rgba(5, 6, 10, 0) 0%,
-    rgba(5, 6, 10, 0.68) 20vh,
-    rgba(5, 6, 10, 0.84) 100%
+    rgba(5, 6, 10, 0.72) 18vh,
+    rgba(5, 6, 10, 0.82) calc(100% - 22vh),
+    rgba(5, 6, 10, 0) 100%
   );
+}
+
+/* Faceted dark glass surface with top specular rim */
+.glass-panel {
+  position: relative;
+  background: rgba(11, 12, 18, 0.56);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(245, 239, 226, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 239, 226, 0.16),
+    0 20px 50px rgba(0, 0, 0, 0.42);
+}
+
+/* Cursor-tracked 1px border glow and soft interior specular sheen */
+.glass-spotlight {
+  isolation: isolate;
+}
+
+.glass-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(245, 239, 226, 0.55),
+    rgba(201, 188, 255, 0.24) 45%,
+    transparent 72%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.glass-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(245, 239, 226, 0.055),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-spotlight:hover::before,
+.glass-spotlight:hover::after,
+.glass-spotlight:focus-visible::before {
+  opacity: 1;
 }
 
 /* 3D extruded Unbounded hero title */
@@ -189,12 +266,68 @@ body {
     opacity: 0.42;
   }
   70% {
-    transform: scale(1.42);
+    transform: scale(1.46);
     opacity: 0;
   }
   100% {
-    transform: scale(1.42);
+    transform: scale(1.46);
     opacity: 0;
+  }
+}
+
+@keyframes status-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes bento-flow {
+  0% {
+    transform: translateX(-20%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(360%);
+    opacity: 0;
+  }
+}
+
+@keyframes bento-progress {
+  0% {
+    transform: scaleX(0.18);
+    opacity: 0.65;
+  }
+  55% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0.18);
+    opacity: 0.65;
+  }
+}
+
+@keyframes bento-signal {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -211,58 +344,61 @@ body {
   }
 }
 
-@keyframes floral-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+/* Tactile double-parallax inner wrapper for Magnetic elements */
+.magnetic-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(var(--mx-shift, 0px), var(--my-shift, 0px), 0);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
-/* Iridescent floral-palette primary pill button */
+/* Warm cream primary pill button with cursor-following liquid pearl sheen */
 .btn-floral-primary {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   background-color: var(--cream);
   color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 6px 22px rgba(0, 0, 0, 0.35);
   transition:
     transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s ease;
 }
 
 .btn-floral-primary::after {
   content: "";
   position: absolute;
-  inset: -40% -60%;
-  background: linear-gradient(
-    115deg,
-    transparent 35%,
-    rgba(255, 194, 212, 0.55) 45%,
-    rgba(201, 188, 255, 0.6) 50%,
-    rgba(169, 212, 255, 0.55) 55%,
-    transparent 65%
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    120px circle at var(--bx, 50%) var(--by, 50%),
+    rgba(255, 255, 255, 0.82),
+    rgba(201, 188, 255, 0.28) 44%,
+    rgba(255, 194, 212, 0.16) 64%,
+    transparent 78%
   );
-  transform: translateX(-65%);
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transition: opacity 0.3s ease;
   pointer-events: none;
   z-index: 0;
 }
 
 .btn-floral-primary:hover {
-  transform: scale(1.03);
+  transform: scale(1.025);
+  background-color: #fbf7ef;
   box-shadow:
-    0 0 26px rgba(201, 188, 255, 0.32),
-    0 0 44px rgba(255, 194, 212, 0.22),
-    0 8px 24px rgba(169, 212, 255, 0.2);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 28px rgba(245, 239, 226, 0.24),
+    0 10px 28px rgba(201, 188, 255, 0.18);
 }
 
 .btn-floral-primary:hover::after {
-  transform: translateX(65%);
+  opacity: 1;
 }
 
 .btn-floral-primary > * {
@@ -270,14 +406,15 @@ body {
   z-index: 1;
 }
 
-/* Iridescent floral-palette ghost button with animated gradient border sheen */
+/* Frosted obsidian ghost button with cursor-tracked 1px specular rim */
 .btn-floral-ghost {
   position: relative;
   isolation: isolate;
-  background: rgba(11, 12, 18, 0.45);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(245, 239, 226, 0.28);
+  background: rgba(11, 12, 18, 0.56);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid rgba(245, 239, 226, 0.18);
+  box-shadow: inset 0 1px 0 rgba(245, 239, 226, 0.12);
   color: var(--cream);
   transition:
     transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
@@ -291,26 +428,23 @@ body {
   content: "";
   position: absolute;
   inset: -1px;
-  padding: 1.5px;
+  padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(
-    120deg,
-    #f5efe2,
-    #ffc2d4,
-    #c9bcff,
-    #a9d4ff,
-    #f5efe2
+  background: radial-gradient(
+    115px circle at var(--bx, 50%) var(--by, 50%),
+    rgba(245, 239, 226, 0.85),
+    rgba(201, 188, 255, 0.35) 50%,
+    transparent 78%
   );
-  background-size: 240% 240%;
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0;
-  transition: opacity 0.35s ease;
-  animation: floral-shimmer 3.2s linear infinite;
+  transition: opacity 0.3s ease;
   pointer-events: none;
+  z-index: 2;
 }
 
 .btn-floral-ghost::after {
@@ -319,24 +453,24 @@ body {
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(
-    90px circle at var(--bx, 50%) var(--by, 50%),
-    rgba(201, 188, 255, 0.18),
-    rgba(255, 194, 212, 0.1) 45%,
-    transparent 75%
+    95px circle at var(--bx, 50%) var(--by, 50%),
+    rgba(245, 239, 226, 0.14),
+    rgba(201, 188, 255, 0.08) 48%,
+    transparent 76%
   );
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
   pointer-events: none;
   z-index: 0;
 }
 
 .btn-floral-ghost:hover {
-  border-color: transparent;
-  background-color: rgba(20, 21, 32, 0.72);
+  border-color: rgba(245, 239, 226, 0.34);
+  background-color: rgba(18, 19, 28, 0.78);
   color: #ffffff;
   box-shadow:
-    0 8px 28px rgba(201, 188, 255, 0.2),
-    0 0 20px rgba(255, 194, 212, 0.14);
+    inset 0 1px 0 rgba(245, 239, 226, 0.22),
+    0 10px 26px rgba(0, 0, 0, 0.42);
 }
 
 .btn-floral-ghost:hover::before,
@@ -349,58 +483,164 @@ body {
   z-index: 1;
 }
 
-/* Open editorial works item with upward lift & bottom multi-hue glow */
+/* Double-arrow slot flight micro-interaction */
+.arrow-slot,
+.arrow-slot-down {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.arrow-slot > svg,
+.arrow-slot-down > svg {
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arrow-slot > svg:last-child {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-105%, 105%, 0);
+}
+
+.arrow-slot-down > svg:last-child {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, -115%, 0);
+}
+
+:is(a, button, .group, .service-row):hover > .arrow-slot > svg:first-child,
+:is(a, button, .group, .service-row):hover .arrow-slot > svg:first-child {
+  transform: translate3d(105%, -105%, 0);
+}
+
+:is(a, button, .group, .service-row):hover > .arrow-slot > svg:last-child,
+:is(a, button, .group, .service-row):hover .arrow-slot > svg:last-child {
+  transform: translate3d(0, 0, 0);
+}
+
+:is(button, a, .group):hover > .arrow-slot-down > svg:first-child,
+:is(button, a, .group):hover .arrow-slot-down > svg:first-child {
+  transform: translate3d(0, 115%, 0);
+}
+
+:is(button, a, .group):hover > .arrow-slot-down > svg:last-child,
+:is(button, a, .group):hover .arrow-slot-down > svg:last-child {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Works item hover lift & per-project underglow */
 .work-item {
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .work-item:hover {
-  transform: translateY(-10px);
+  transform: translateY(-6px);
 }
 
 .work-underglow {
   background: radial-gradient(
     ellipse at center,
-    rgba(201, 188, 255, 0.72) 0%,
-    rgba(255, 194, 212, 0.52) 45%,
-    rgba(169, 212, 255, 0.36) 75%,
+    var(--glow-primary, rgba(201, 188, 255, 0.42)) 0%,
+    var(--glow-secondary, rgba(255, 194, 212, 0.26)) 52%,
     transparent 100%
   );
   opacity: 0;
-  transform: scaleX(0.84);
+  transform: scaleX(0.86);
   transition:
-    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .work-item:hover .work-underglow,
 .work-item:focus-visible .work-underglow {
-  opacity: 0.92;
-  transform: scaleX(1.02);
+  opacity: 0.95;
+  transform: scaleX(1.03);
 }
 
-/* Interactive cursor spotlight inside service rows */
-.service-row-spotlight {
+/* Services Focus-Dimming, cursor-tracked 1px perimeter border & row-wide CTA awakening */
+.services-list {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .services-list:hover .service-row:not(:hover) {
+    opacity: 0.46;
+  }
+}
+
+.service-row {
+  position: relative;
+  isolation: isolate;
+  border-radius: 14px;
+  transition:
+    opacity 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(245, 239, 226, 0.65),
+    rgba(201, 188, 255, 0.28) 46%,
+    transparent 74%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.service-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   background: radial-gradient(
     360px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(201, 188, 255, 0.085),
-    rgba(255, 194, 212, 0.04) 40%,
-    transparent 70%
+    rgba(245, 239, 226, 0.06),
+    rgba(201, 188, 255, 0.03) 45%,
+    transparent 72%
   );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
 }
 
-/* Editorial nav link underline animation */
-.nav-link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1px;
-  transition: background-size 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s ease;
+.service-row:hover {
+  background-color: rgba(14, 15, 22, 0.56);
 }
 
-.nav-link-underline:hover,
-.nav-link-underline:focus-visible {
-  background-size: 100% 1px;
+.service-row:hover::before,
+.service-row:hover::after {
+  opacity: 1;
+}
+
+.service-row:hover .service-cta-btn {
+  background-color: var(--cream);
+  color: var(--ink);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 8px 24px rgba(245, 239, 226, 0.16);
+}
+
+.service-row:hover .service-cta-btn::before,
+.service-row:hover .service-cta-btn::after {
+  opacity: 0;
 }
 
 /* Silky blur-and-rise scroll reveal */
@@ -443,7 +683,10 @@ body {
   .hero-subtitle-float,
   .hero-arrow-reveal,
   .ring-pulse-anim,
-  .btn-floral-ghost::before {
+  .status-ring-anim,
+  .bento-flow-anim,
+  .bento-progress-anim,
+  .bento-signal-anim {
     animation: none !important;
   }
   .reveal,

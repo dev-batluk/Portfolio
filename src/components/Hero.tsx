@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { HERO_COPY } from '../config/site';
-import { ArrowDownIcon } from './Icons';
+import { DoubleArrowDown } from './Icons';
 import { Magnetic } from './Magnetic';
 
 interface HeroProps {
@@ -51,6 +51,7 @@ export function Hero({ onGatherChange }: HeroProps) {
   const interactRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   const [pulseWave, setPulseWave] = useState(false);
+  const [isGathering, setIsGathering] = useState(false);
 
   useEffect(() => {
     const heroEl = heroRef.current;
@@ -96,7 +97,8 @@ export function Hero({ onGatherChange }: HeroProps) {
       tiltX += (targetTiltX - tiltX) * ease;
       tiltY += (targetTiltY - tiltY) * ease;
 
-      let maxDelta = Math.abs(targetTiltX - tiltX) + Math.abs(targetTiltY - tiltY);
+      let maxDelta =
+        Math.abs(targetTiltX - tiltX) + Math.abs(targetTiltY - tiltY);
 
       if (Math.abs(tiltX) > 0.01 || Math.abs(tiltY) > 0.01) {
         h1El.style.transform = `rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
@@ -216,6 +218,11 @@ export function Hero({ onGatherChange }: HeroProps) {
     window.setTimeout(() => setPulseWave(false), 750);
   };
 
+  const setGather = (active: boolean) => {
+    setIsGathering(active);
+    onGatherChange(active);
+  };
+
   const handleScrollDown = () => {
     const target = document.getElementById('about');
     if (target) {
@@ -227,7 +234,7 @@ export function Hero({ onGatherChange }: HeroProps) {
     <section
       ref={heroRef}
       id="top"
-      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pt-20 pb-12 sm:px-8"
+      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pt-20 pb-24 sm:px-8 sm:pb-28"
       style={{ perspective: '1100px' }}
     >
       <div
@@ -299,24 +306,35 @@ export function Hero({ onGatherChange }: HeroProps) {
           </p>
         </div>
 
-        <div className="hero-arrow-reveal relative mt-14 sm:mt-16">
+        <div className="hero-arrow-reveal relative mt-12 sm:mt-14">
           <Magnetic strength={0.28} maxShift={8}>
             <div className="relative">
               <span
                 aria-hidden="true"
                 className="ring-pulse-anim pointer-events-none absolute inset-0 rounded-full border border-[var(--cream)]/45 animate-[ring-pulse_2.8s_cubic-bezier(0.16,1,0.3,1)_infinite]"
               />
+              {/* Responsive expanding halo while flowers lift into the night sky */}
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute -inset-3 rounded-full border border-[#c9bcff]/40 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  isGathering
+                    ? 'scale-115 opacity-100 shadow-[0_0_28px_rgba(201,188,255,0.32)]'
+                    : 'scale-90 opacity-0'
+                }`}
+              />
               <button
                 type="button"
                 onClick={handleScrollDown}
-                onPointerEnter={() => onGatherChange(true)}
-                onPointerLeave={() => onGatherChange(false)}
-                onFocus={() => onGatherChange(true)}
-                onBlur={() => onGatherChange(false)}
+                onPointerEnter={() => setGather(true)}
+                onPointerLeave={() => setGather(false)}
+                onFocus={() => setGather(true)}
+                onBlur={() => setGather(false)}
                 aria-label="Перейти к разделу «Кто я»"
-                className="btn-floral-ghost group relative inline-grid h-11 w-11 cursor-pointer place-items-center rounded-full active:scale-95 sm:h-12 sm:w-12"
+                className="btn-floral-ghost group relative inline-grid h-12 w-12 cursor-pointer place-items-center rounded-full active:scale-95 sm:h-[52px] sm:w-[52px]"
               >
-                <ArrowDownIcon className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-y-0.5" />
+                <span className="magnetic-inner">
+                  <DoubleArrowDown className="h-[18px] w-[18px]" />
+                </span>
               </button>
             </div>
           </Magnetic>

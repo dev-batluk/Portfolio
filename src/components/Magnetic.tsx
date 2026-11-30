@@ -30,13 +30,21 @@ export function Magnetic({
 
     const tx = Math.max(-maxShift, Math.min(maxShift, dx * strength));
     const ty = Math.max(-maxShift, Math.min(maxShift, dy * strength));
-    const bx = Math.max(0, Math.min(100, ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100));
-    const by = Math.max(0, Math.min(100, ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100));
+    const bx = Math.max(
+      0,
+      Math.min(100, ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100),
+    );
+    const by = Math.max(
+      0,
+      Math.min(100, ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100),
+    );
 
     el.style.transition = 'transform 0.16s cubic-bezier(0.22, 1, 0.36, 1)';
     el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
     el.style.setProperty('--bx', `${bx.toFixed(1)}%`);
     el.style.setProperty('--by', `${by.toFixed(1)}%`);
+    el.style.setProperty('--mx-shift', `${(tx * 0.35).toFixed(2)}px`);
+    el.style.setProperty('--my-shift', `${(ty * 0.35).toFixed(2)}px`);
   };
 
   const handlePointerLeave = () => {
@@ -44,6 +52,8 @@ export function Magnetic({
     if (!el) return;
     el.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
     el.style.transform = 'translate3d(0, 0, 0)';
+    el.style.setProperty('--mx-shift', '0px');
+    el.style.setProperty('--my-shift', '0px');
   };
 
   return (

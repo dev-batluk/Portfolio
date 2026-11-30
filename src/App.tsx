@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ContactsSection } from './components/ContactsSection';
+import { FloatingDock } from './components/FloatingDock';
 import { FloralValleyBg } from './components/FloralValleyBg';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -69,6 +70,7 @@ export function App() {
   return (
     <div className="relative min-h-screen">
       <FloralValleyBg gatherRef={gatherRef} />
+      <div className="film-grain" aria-hidden="true" />
       <Header />
 
       <main className="relative z-10">
@@ -78,11 +80,13 @@ export function App() {
           <AboutSection />
           <WorksSection onSelectProject={handleSelectProject} />
           <ServicesSection />
-          <ContactsSection />
         </div>
+
+        <ContactsSection />
       </main>
 
       <Footer />
+      <FloatingDock hidden={selectedProject !== null} />
 
       <ProjectModal project={selectedProject} onClose={handleCloseModal} />
     </div>

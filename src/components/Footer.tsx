@@ -2,29 +2,11 @@ import { BRAND, CONTACTS, getTelegramDmUrl } from '../config/site';
 
 export function Footer() {
   return (
-    <footer className="relative z-10 border-t border-[var(--line)] bg-[#05060a]/78 backdrop-blur-md">
-      <div className="mx-auto grid max-w-[1160px] grid-cols-1 gap-6 px-5 py-10 sm:px-8 md:grid-cols-[1fr_auto_1fr] md:items-center">
-        <div className="flex items-center gap-3">
-          <a
-            href="#top"
-            className="font-[family-name:var(--font-display)] text-base font-bold tracking-tight text-[#ffffff]"
-          >
-            {BRAND.full}
-          </a>
-          <span
-            aria-hidden="true"
-            className="text-xs text-[var(--muted)]"
-          >
-            ·
-          </span>
-          <span className="rounded-full border border-[var(--line-strong)] px-2.5 py-0.5 font-[family-name:var(--font-display)] text-xs font-bold text-[var(--cream)]">
-            {BRAND.short}
-          </span>
-        </div>
-
+    <footer className="relative z-10 overflow-hidden border-t border-[var(--line)] bg-[#05060a]/55 pb-24 backdrop-blur-md sm:pb-28">
+      <div className="mx-auto max-w-[1160px] px-5 pt-10 sm:px-8">
         <nav
           aria-label="Навигация в подвале"
-          className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--muted)] md:justify-center"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-[var(--muted)]"
         >
           <a href="#about" className="transition-colors hover:text-[var(--cream)]">
             Кто я
@@ -61,9 +43,21 @@ export function Footer() {
           </a>
         </nav>
 
-        <p className="text-xs text-[var(--muted)] md:text-right">
-          © {BRAND.year} {BRAND.full} · Разработка под ключ
-        </p>
+        {/* Full-width editorial brand watermark with vertical fade mask */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none mt-10 select-none overflow-hidden text-center"
+          style={{
+            maskImage:
+              'linear-gradient(to bottom, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 65%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to bottom, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 65%, transparent 100%)',
+          }}
+        >
+          <span className="block font-[family-name:var(--font-display)] text-[clamp(38px,10.5vw,148px)] font-extrabold leading-[0.88] tracking-[-0.055em] whitespace-nowrap text-[var(--cream)]">
+            {BRAND.full}
+          </span>
+        </div>
       </div>
     </footer>
   );
