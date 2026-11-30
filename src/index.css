@@ -1,0 +1,456 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #05060a;
+  --color-cream: #f5efe2;
+  --color-ink: #121210;
+  --color-muted: rgba(245, 239, 226, 0.72);
+  --color-line: rgba(245, 239, 226, 0.14);
+  --color-line-strong: rgba(245, 239, 226, 0.34);
+  --font-display: "Unbounded", system-ui, -apple-system, sans-serif;
+  --font-sans: "Onest", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --night: #05060a;
+  --cream: #f5efe2;
+  --ink: #121210;
+  --muted: rgba(245, 239, 226, 0.72);
+  --line: rgba(245, 239, 226, 0.14);
+  --line-strong: rgba(245, 239, 226, 0.34);
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  background-color: var(--night);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  color: var(--cream);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+/* Accessible focus ring across all interactive elements */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+/* Night sky horizon gradient matching reference */
+.sky-layer {
+  background:
+    radial-gradient(120% 60% at 50% 62%, #241a36 0%, #120f1f 38%, transparent 70%),
+    linear-gradient(#030408 0%, #0b0a14 55%, #05060a 100%);
+}
+
+/* Radial scrim behind hero headline for high readability over glowing flowers */
+.hero-scrim {
+  background: radial-gradient(
+    closest-side,
+    rgba(5, 6, 10, 0.78) 0%,
+    rgba(5, 6, 10, 0.44) 58%,
+    transparent 100%
+  );
+}
+
+/* Calibrated dark scrim for open editorial typography over the 3D night valley */
+.sections-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 6, 10, 0) 0%,
+    rgba(5, 6, 10, 0.68) 20vh,
+    rgba(5, 6, 10, 0.84) 100%
+  );
+}
+
+/* 3D extruded Unbounded hero title */
+.hero-title-3d {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  color: #ffffff;
+  white-space: nowrap;
+  font-size: clamp(28px, 8.6vw, 122px);
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+  text-shadow:
+    0 1px 0 #e6e6e6,
+    0 2px 0 #cfcfcf,
+    0 3px 0 #b8b8b8,
+    0 4px 0 #a1a1a1,
+    0 5px 0 #8a8a8a,
+    0 8px 18px rgba(0, 0, 0, 0.58),
+    0 0 40px rgba(5, 6, 10, 0.45);
+}
+
+@media (max-width: 639px) {
+  .hero-title-3d {
+    text-shadow:
+      0 1px 0 #dcdcdc,
+      0 2px 0 #b8b8b8,
+      0 3px 0 #949494,
+      0 6px 14px rgba(0, 0, 0, 0.65),
+      0 0 28px rgba(5, 6, 10, 0.55);
+  }
+}
+
+/* Pure compositor staggered character typing & independent passive floating */
+.hero-char {
+  display: inline-block;
+  animation: hero-type-in 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--char-delay, 0ms) both;
+}
+
+.hero-char-float {
+  display: inline-block;
+  will-change: transform;
+  animation: hero-char-drift var(--float-dur, 4.2s) ease-in-out var(--float-delay, 0s) infinite alternate;
+}
+
+.hero-char-interact {
+  display: inline-block;
+  will-change: transform, filter;
+  transform-style: preserve-3d;
+}
+
+.hero-char.is-pulsing .hero-char-interact {
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.38s ease;
+  transform: translate3d(0, -0.14em, 0) scale(1.08);
+  filter: drop-shadow(0 0 22px rgba(201, 188, 255, 0.65));
+}
+
+.hero-subtitle-reveal {
+  animation: hero-type-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both;
+}
+
+.hero-subtitle-float {
+  animation: hero-subtitle-float 5.6s ease-in-out infinite alternate;
+}
+
+.hero-arrow-reveal {
+  animation: hero-type-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.2s both;
+}
+
+@keyframes hero-type-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.26em) scale(0.92);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes hero-char-drift {
+  0% {
+    transform: translate3d(0, var(--float-y-min, 0.08em), 0) rotate(var(--float-rot-a, -2deg));
+  }
+  50% {
+    transform: translate3d(var(--float-x-mid, 0.015em), 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(0, var(--float-y-max, -0.09em), 0) rotate(var(--float-rot-b, 2.2deg));
+  }
+}
+
+@keyframes hero-subtitle-float {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ring-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes floral-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Iridescent floral-palette primary pill button */
+.btn-floral-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--cream);
+  color: var(--ink);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-floral-primary::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 194, 212, 0.55) 45%,
+    rgba(201, 188, 255, 0.6) 50%,
+    rgba(169, 212, 255, 0.55) 55%,
+    transparent 65%
+  );
+  transform: translateX(-65%);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn-floral-primary:hover {
+  transform: scale(1.03);
+  box-shadow:
+    0 0 26px rgba(201, 188, 255, 0.32),
+    0 0 44px rgba(255, 194, 212, 0.22),
+    0 8px 24px rgba(169, 212, 255, 0.2);
+}
+
+.btn-floral-primary:hover::after {
+  transform: translateX(65%);
+}
+
+.btn-floral-primary > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Iridescent floral-palette ghost button with animated gradient border sheen */
+.btn-floral-ghost {
+  position: relative;
+  isolation: isolate;
+  background: rgba(11, 12, 18, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 239, 226, 0.28);
+  color: var(--cream);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.35s ease,
+    color 0.3s ease;
+}
+
+.btn-floral-ghost::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    #f5efe2,
+    #ffc2d4,
+    #c9bcff,
+    #a9d4ff,
+    #f5efe2
+  );
+  background-size: 240% 240%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  animation: floral-shimmer 3.2s linear infinite;
+  pointer-events: none;
+}
+
+.btn-floral-ghost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    90px circle at var(--bx, 50%) var(--by, 50%),
+    rgba(201, 188, 255, 0.18),
+    rgba(255, 194, 212, 0.1) 45%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn-floral-ghost:hover {
+  border-color: transparent;
+  background-color: rgba(20, 21, 32, 0.72);
+  color: #ffffff;
+  box-shadow:
+    0 8px 28px rgba(201, 188, 255, 0.2),
+    0 0 20px rgba(255, 194, 212, 0.14);
+}
+
+.btn-floral-ghost:hover::before,
+.btn-floral-ghost:hover::after {
+  opacity: 1;
+}
+
+.btn-floral-ghost > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Open editorial works item with upward lift & bottom multi-hue glow */
+.work-item {
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-item:hover {
+  transform: translateY(-10px);
+}
+
+.work-underglow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(201, 188, 255, 0.72) 0%,
+    rgba(255, 194, 212, 0.52) 45%,
+    rgba(169, 212, 255, 0.36) 75%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: scaleX(0.84);
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-item:hover .work-underglow,
+.work-item:focus-visible .work-underglow {
+  opacity: 0.92;
+  transform: scaleX(1.02);
+}
+
+/* Interactive cursor spotlight inside service rows */
+.service-row-spotlight {
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(201, 188, 255, 0.085),
+    rgba(255, 194, 212, 0.04) 40%,
+    transparent 70%
+  );
+}
+
+/* Editorial nav link underline animation */
+.nav-link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s ease;
+}
+
+.nav-link-underline:hover,
+.nav-link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Silky blur-and-rise scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  filter: blur(8px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-text {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(10px);
+  transition:
+    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible,
+.reveal-text.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-char,
+  .hero-char-float,
+  .hero-subtitle-reveal,
+  .hero-subtitle-float,
+  .hero-arrow-reveal,
+  .ring-pulse-anim,
+  .btn-floral-ghost::before {
+    animation: none !important;
+  }
+  .reveal,
+  .reveal-text {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
