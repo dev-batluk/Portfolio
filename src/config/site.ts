@@ -176,7 +176,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     shortDesc:
       'Адаптивный лендинг студии эстетики лица и SPA в Новосибирске с онлайн-записью и мгновенной рассылкой заявок в Telegram-бота.',
     previewImage: '/projects/maison-eclat.webp',
-    siteUrl: 'https://maison-elcat-portfolio-bhz42lm02-dev-batluk.vercel.app/',
+    siteUrl: 'https://maison-elcat-portfolio.vercel.app/',
     secondaryLink: {
       label: 'Открыть Telegram-бота',
       url: 'https://t.me/maison_eclat_lead_bot',
